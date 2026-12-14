@@ -1,0 +1,5 @@
+sast:
+  stage: test
+  image: semgrep/semgrep:1.99.0
+  script:
+    - semgrep scan --config p/default --error

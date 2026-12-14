@@ -1,0 +1,11 @@
+variables:
+  # Check the Trivy security advisories before changing this version.
+  TRIVY_IMAGE: aquasec/trivy:0.69.3
+
+dependency-scan:
+  stage: test
+  image:
+    name: $TRIVY_IMAGE
+    entrypoint: [""]
+  script:
+    - trivy fs --scanners vuln,misconfig --severity HIGH,CRITICAL --exit-code 1 .
